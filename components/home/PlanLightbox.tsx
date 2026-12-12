@@ -6,6 +6,7 @@ import { ChevronLeft, ChevronRight, X } from 'lucide-react';
 export interface LightboxPlan {
   title: string;
   unit: string;
+  sqft?: number;
   large: string;
   alt: string;
 }
@@ -158,6 +159,7 @@ function Overlay({
       <div className="lightbox-caption" aria-live="polite" onClick={(e) => e.stopPropagation()}>
         <span>
           {plans[current].title} · {plans[current].unit}
+          {plans[current].sqft ? ` · ${plans[current].sqft.toLocaleString()} sq ft` : ''}
         </span>
         <span className="lightbox-counter">
           {current + 1} / {plans.length}

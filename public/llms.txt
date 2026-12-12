@@ -28,12 +28,13 @@ A guide to 270 restaurants, bars, museums, galleries, parks, venues, festivals a
 ## Residences
 
 - Total units: 57
-- Unit types: Studio, one-bedroom, and two-bedroom lofts
-- Unit sizes: 550–1,400 square feet
+- Unit types: Studio, one-bedroom, two-bedroom, and two-level duplex lofts
+- Unit sizes: 465–1,305 square feet
 - Floor plans:
-  - Studio: 550–700 sq ft — oversized windows, in-unit laundry
-  - One bedroom: 750–1,000 sq ft — exposed brick, walk-in closet
-  - Two bedroom: 1,100–1,400 sq ft — corner exposures, original timber posts
+  - Studio: 465 sq ft (1 bath) — sleeping cove, dual closets, in-unit laundry
+  - One bedroom: 564–739 sq ft (1 bath) — kitchen island, in-unit laundry, select plans with corner exposures, walk-in closets, or dedicated den
+  - Two bedroom: 815–1,065 sq ft (2 bath) — split bedrooms, kitchen island, corner exposures, in-unit laundry
+  - Duplex: 963–1,305 sq ft (1–2 bath) — two-level residences (first floor + lower level), den/study, walk-in closets, in-unit laundry
 - Availability: Interest list open
 
 ## Features & Amenities

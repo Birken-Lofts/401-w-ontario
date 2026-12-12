@@ -33,23 +33,27 @@ Construction updates, archival finds, and River North stories are published on t
 ## Unit Mix
 
 Total units: 57
-Unit types: Studio, one-bedroom, and two-bedroom lofts
-Size range: 550–1,400 square feet
+Unit types: Studio, one-bedroom, two-bedroom, and two-level duplex lofts
+Size range: 465–1,305 square feet
 Availability: Interest list open
 
 ### Floor Plans
 
 #### Studio
-- Size: 550–700 square feet
-- Features: oversized windows, in-unit laundry
+- Size: 465 square feet (1 bath)
+- Features: sleeping cove, dual closets, in-unit laundry
 
 #### One bedroom
-- Size: 750–1,000 square feet
-- Features: exposed brick, walk-in closet
+- Size: 564–739 square feet (1 bath)
+- Features: kitchen island, in-unit laundry; select layouts with corner exposures, walk-in closet, or dedicated den
+
+#### Duplex
+- Size: 963–1,305 square feet (1–2 bath)
+- Features: two-level living (first floor + lower level), den/study, walk-in closets, in-unit laundry
 
 #### Two bedroom
-- Size: 1,100–1,400 square feet
-- Features: corner exposures, original timber posts
+- Size: 815–1,065 square feet (2 bath)
+- Features: split bedrooms, corner exposures, kitchen island, in-unit laundry
 
 ## Features & Amenities
 

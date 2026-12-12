@@ -71,6 +71,7 @@ export default function Contact() {
                 <option value="" disabled>Select a residence</option>
                 <option>Studio</option>
                 <option>One bedroom</option>
+                <option>Duplex</option>
                 <option>Two bedroom</option>
                 <option>Not sure yet</option>
               </select>
