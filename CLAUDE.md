@@ -4,7 +4,7 @@ This file provides guidance to Claude Code (claude.ai/code) when working with co
 
 ## What this is
 
-Marketing site for **Birken Lofts** — a residential conversion at 401 W. Ontario St, Chicago. Next.js 15 (App Router, static export) + TypeScript, styled with a checked-in dark industrial design system (the 2026 redesign), with an interactive **Leaflet** neighborhood map on the home page (a static SVG map on phones) and a 270-listing neighborhood guide at `/things-to-do-river-north/`. Deployed to GitHub Pages at `birkenlofts.com` (custom domain via `public/CNAME`).
+Marketing site for **Birken Lofts** — a residential conversion at 401 W. Ontario St, Chicago. Next.js 15 (App Router, static export) + TypeScript, styled with a checked-in dark industrial design system (the 2026 redesign), with an interactive **Leaflet** neighborhood map on the home page (a static SVG map on phones) and a 270-listing neighborhood guide at `/things-to-do-river-north/`. Deployed to Cloudflare Workers (Static Assets) at `birkenlofts.com`.
 
 ## Commands
 
@@ -16,13 +16,14 @@ npm test                   # node --test over lib/*.test.mts (the guide's data n
 npm run sync-posts         # snapshot published Ghost posts into content/posts/ (macOS-only; see Journal below)
 npm run build-guide-photos # resize downloaded listing photos → public/images/guide/ (manual; see Guide below)
 npm run verify-guide       # 53 browser checks against a served build (manual; see Guide below)
+npm run compare-hosts      # diff two hosts response by response (manual)
 ```
 
-`npm run build` is the gate — it typechecks before exporting, so a type error fails the build (and the deploy). CI runs only `npm ci && npm run build`; `npm test` and `npm run verify-guide` are local gates, and the two guide-photo/verify scripts need network, Python, or a browser that CI deliberately does not have.
+`npm run build` is the gate — it typechecks before exporting, so a type error fails the build (and the deploy). Cloudflare's build runs only `npm run build`; `npm test` and `npm run verify-guide` are local gates, and the two guide-photo/verify scripts need network, Python, or a browser that CI deliberately does not have.
 
 ## Deploy
 
-Pushing to `main` triggers `.github/workflows/deploy.yml`, which runs `npm ci && npm run build` and publishes `out/` to GitHub Pages. No manual deploy step. The site is served from the custom apex domain (`public/CNAME`); `public/.nojekyll` keeps Pages from mangling `_next/` assets.
+Pushing to `main` triggers Cloudflare Workers Builds, which runs `npm run build` and deploys `out/` as the assets-only Worker `401-w-ontario-github-io` (`wrangler.jsonc`). It serves `birkenlofts.com` through the route `birkenlofts.com/*`; `www` redirects to the apex via a Cloudflare rule. Every other branch gets a preview URL (no map tiles there — the CARTO key is locked to `birkenlofts.com` — and GA is off off-production). Cache headers live in `public/_headers`. `npm run compare-hosts` diffs two hosts response by response.
 
 ## Architecture
 
