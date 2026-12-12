@@ -12,6 +12,7 @@ export default function Nav() {
   const pathname = usePathname();
   const onHome = pathname === '/';
   const active = useScrollSpy(onHome);
+  const onFloorPlans = pathname.startsWith('/floor-plans');
   const onHistory = pathname.startsWith('/history');
   const onBlog = pathname.startsWith('/blog');
   const onThingsToDo = pathname.startsWith('/things-to-do-river-north');
@@ -19,7 +20,7 @@ export default function Nav() {
 
   const links = [
     { href: '/#top', label: 'Home', current: onHome && active === '' },
-    { href: '/#plans', label: 'Floor Plans', current: onHome && active === 'plans' },
+    { href: '/floor-plans/', label: 'Floor Plans', current: onFloorPlans || (onHome && active === 'plans') },
     { href: '/#amenities', label: 'Amenities', current: onHome && active === 'amenities' },
     { href: '/#neighborhood', label: 'Neighborhood', current: onHome && active === 'neighborhood' },
     { href: '/things-to-do-river-north/', label: 'Things to Do', current: onThingsToDo },

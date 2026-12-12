@@ -9,7 +9,8 @@ export default function sitemap(): MetadataRoute.Sitemap {
   const posts = getAllPosts();
   const newestPost = posts[0]?.published_at;
   return [
-    { url: `${BASE}/`, lastModified: '2026-07-20', changeFrequency: 'weekly', priority: 1.0 },
+    { url: `${BASE}/`, lastModified: '2026-12-12', changeFrequency: 'weekly', priority: 1.0 },
+    { url: `${BASE}/floor-plans/`, lastModified: '2026-12-12', changeFrequency: 'weekly', priority: 0.9 },
     { url: `${BASE}/history/`, lastModified: '2026-07-20', changeFrequency: 'monthly', priority: 0.7 },
     { url: `${BASE}/things-to-do-river-north/`, lastModified: '2026-08-16', changeFrequency: 'monthly', priority: 0.8 },
     { url: `${BASE}/progress/`, lastModified: '2026-10-06', changeFrequency: 'weekly', priority: 0.7 },

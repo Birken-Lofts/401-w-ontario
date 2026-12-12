@@ -13,7 +13,7 @@ export default function Footer() {
           </div>
         </div>
         <div className="footer-links">
-          <Link href="/#plans">Residences</Link>
+          <Link href="/floor-plans/">Floor Plans</Link>
           <Link href="/history/">History</Link>
           <Link href="/blog/">Journal</Link>
           <Link href="/#contact">Contact</Link>

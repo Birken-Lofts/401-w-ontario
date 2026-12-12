@@ -47,7 +47,8 @@
 }
 
 .eyebrow,
-.outlined-label {
+.outlined-label,
+.plan-status {
   display: inline-flex;
   color: var(--color-accent);
   font-size: 11px;
@@ -269,6 +270,62 @@
 
 .stat-label-short {
   display: none;
+}
+
+/* Floor plans teaser (home) */
+
+.cards-3 {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 28px;
+}
+
+.plan-card {
+  display: flex;
+  flex-direction: column;
+  border: 1px solid var(--color-divider);
+  background: var(--color-surface);
+}
+
+.plan-media {
+  position: relative;
+  display: block;
+  min-height: 280px;
+  overflow: hidden;
+  background: var(--color-paper);
+}
+
+.plan-media .img-contain {
+  padding: 24px;
+  mix-blend-mode: multiply;
+}
+
+.plan-card-body {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 12px;
+  padding: 28px;
+}
+
+.plan-card h3 {
+  font-size: 32px;
+}
+
+.plan-card p {
+  margin-bottom: 14px;
+  color: var(--color-muted);
+  font-size: 14px;
+  line-height: 1.6;
+}
+
+.plan-card .text-link {
+  margin-top: auto;
+}
+
+.plans-teaser-cta {
+  margin-top: 36px;
 }
 
 /* Finishes teaser */
@@ -927,7 +984,8 @@
 /* History page */
 
 .history-header,
-.progress-header {
+.progress-header,
+.floor-plans-header {
   max-width: 1060px;
   padding-top: clamp(72px, 10vw, 120px);
   padding-bottom: clamp(56px, 8vw, 88px);
@@ -937,7 +995,8 @@
 }
 
 .history-header .tag,
-.progress-header .tag {
+.progress-header .tag,
+.floor-plans-header .tag {
   display: inline-flex;
   align-items: center;
   gap: 14px;
@@ -950,7 +1009,8 @@
 }
 
 .history-header .tag::before,
-.progress-header .tag::before {
+.progress-header .tag::before,
+.floor-plans-header .tag::before {
   width: 40px;
   height: 1px;
   background: var(--color-accent);
@@ -958,7 +1018,8 @@
 }
 
 .history-header h1,
-.progress-header h1 {
+.progress-header h1,
+.floor-plans-header h1 {
   max-width: 900px;
   margin-bottom: 28px;
   font-size: clamp(52px, 7vw, 92px);
@@ -969,7 +1030,8 @@
 }
 
 .history-lede,
-.progress-lede {
+.progress-lede,
+.floor-plans-lede {
   max-width: 640px;
   color: var(--color-body);
   font-size: 20px;
@@ -1425,6 +1487,15 @@
     text-align: center;
   }
 
+  .cards-3 {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .cards-3 .plan-card:last-child {
+    grid-column: 1 / -1;
+    width: calc(50% - 14px);
+  }
+
   .stats-inner,
   .schedule-grid {
     grid-template-columns: repeat(2, minmax(0, 1fr));
@@ -1568,6 +1639,47 @@
 
   .stat-label-short {
     display: inline;
+  }
+
+  .cards-3 {
+    grid-template-columns: 1fr;
+    gap: 20px;
+  }
+
+  .cards-3 .plan-card:last-child {
+    grid-column: auto;
+    width: auto;
+  }
+
+  .plan-media {
+    min-height: 200px;
+  }
+
+  .plan-media .img-contain {
+    padding: 20px;
+  }
+
+  .plan-card-body {
+    gap: 8px;
+    padding: 20px;
+  }
+
+  .plan-card h3 {
+    font-size: 26px;
+  }
+
+  .plan-card p {
+    margin-bottom: 6px;
+    font-size: 13px;
+    line-height: 1.5;
+  }
+
+  .plans-teaser-cta {
+    margin-top: 28px;
+  }
+
+  .plans-teaser-cta .btn {
+    width: 100%;
   }
 
   .finishes-inner,
@@ -1760,18 +1872,21 @@
   }
 
   .history-header,
-  .progress-header {
+  .progress-header,
+  .floor-plans-header {
     padding-top: 64px;
     padding-bottom: 48px;
   }
 
   .history-header h1,
-  .progress-header h1 {
+  .progress-header h1,
+  .floor-plans-header h1 {
     font-size: 44px;
   }
 
   .history-lede,
-  .progress-lede {
+  .progress-lede,
+  .floor-plans-lede {
     font-size: 16px;
   }
 
@@ -2341,12 +2456,12 @@ progress-feed {
   }
 }
 
-/* ── Floor Plans Explorer (sitemap.pub) ────────────────────────────
+/* ── Floor Plans Explorer (/floor-plans/ via sitemap.pub) ──────────
    <property-floor-plans> renders in Shadow DOM and manages its own height
    and responsive container layout. Keep ancestors free of overflow:hidden
    so the sticky floor map tracks scroll below the sticky site header. */
-.plans-section {
-  padding-bottom: 0;
+.floor-plans-band {
+  border-top: 1px solid var(--color-divider);
 }
 
 .plans-explorer {
@@ -2366,9 +2481,32 @@ progress-feed {
   flex-direction: column;
   align-items: flex-start;
   gap: 16px;
-  padding-block: 40px 72px;
+  padding-block: 48px 72px;
   color: var(--color-muted);
   font-size: 15px;
+}
+
+.floor-plans-cta {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 32px;
+  flex-wrap: wrap;
+  max-width: 1060px;
+  padding-block: clamp(56px, 8vw, 88px);
+}
+
+.floor-plans-cta h2 {
+  margin-top: 14px;
+  margin-bottom: 12px;
+  font-size: clamp(32px, 4.5vw, 46px);
+}
+
+.floor-plans-cta p {
+  max-width: 520px;
+  color: var(--color-muted);
+  font-size: 15px;
+  line-height: 1.65;
 }
 
 @media (max-width: 768px) {
@@ -2378,6 +2516,16 @@ progress-feed {
   }
 
   .plans-fallback {
-    padding-block: 28px 56px;
+    padding-block: 32px 56px;
+  }
+
+  .floor-plans-cta {
+    align-items: flex-start;
+    gap: 24px;
+    padding-block: 48px;
+  }
+
+  .floor-plans-cta .btn {
+    width: 100%;
   }
 }
