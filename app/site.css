@@ -47,8 +47,7 @@
 }
 
 .eyebrow,
-.outlined-label,
-.plan-status {
+.outlined-label {
   display: inline-flex;
   color: var(--color-accent);
   font-size: 11px;
@@ -270,57 +269,6 @@
 
 .stat-label-short {
   display: none;
-}
-
-/* Floor plans */
-
-.cards-3 {
-  display: grid;
-  grid-template-columns: repeat(3, minmax(0, 1fr));
-  gap: 28px;
-}
-
-.plan-card {
-  display: flex;
-  flex-direction: column;
-  border: 1px solid var(--color-divider);
-  background: var(--color-surface);
-}
-
-.plan-media {
-  position: relative;
-  min-height: 280px;
-  overflow: hidden;
-  background: var(--color-paper);
-}
-
-.plan-media .img-contain {
-  padding: 24px;
-  mix-blend-mode: multiply;
-}
-
-.plan-card-body {
-  display: flex;
-  flex: 1;
-  flex-direction: column;
-  align-items: flex-start;
-  gap: 12px;
-  padding: 28px;
-}
-
-.plan-card h3 {
-  font-size: 32px;
-}
-
-.plan-card p {
-  margin-bottom: 14px;
-  color: var(--color-muted);
-  font-size: 14px;
-  line-height: 1.6;
-}
-
-.plan-card .text-link {
-  margin-top: auto;
 }
 
 /* Finishes teaser */
@@ -957,7 +905,7 @@
   color: var(--color-text);
 }
 
-/* Shared image and floor-plan lightbox behavior */
+/* Shared image slot behavior */
 
 .img-slot {
   display: grid;
@@ -974,107 +922,6 @@
 
 .img-contain {
   object-fit: contain;
-}
-
-.plan-zoom {
-  display: block;
-  width: 100%;
-  padding: 0;
-  border: 0;
-  font: inherit;
-  text-align: inherit;
-  cursor: zoom-in;
-}
-
-.lightbox {
-  position: fixed;
-  z-index: 2000;
-  inset: 0;
-  overflow: hidden;
-  background: rgba(12, 11, 10, 0.96);
-}
-
-.lightbox-track {
-  display: flex;
-  height: 100%;
-  overflow-x: auto;
-  scroll-snap-type: x mandatory;
-  scrollbar-width: none;
-}
-
-.lightbox-track::-webkit-scrollbar {
-  display: none;
-}
-
-.lightbox-slide {
-  display: grid;
-  min-width: 100%;
-  height: 100%;
-  place-items: center;
-  scroll-snap-align: start;
-}
-
-.lightbox-slide img {
-  max-width: 90vw;
-  max-height: 82vh;
-  width: auto;
-  height: auto;
-  padding: 18px;
-  background: var(--color-paper);
-}
-
-.lightbox-btn {
-  position: absolute;
-  z-index: 2;
-  display: grid;
-  width: 44px;
-  height: 44px;
-  place-items: center;
-  border: 1px solid var(--color-divider-strong);
-  background: var(--color-map);
-  color: var(--color-text);
-}
-
-.lightbox-btn:hover {
-  background: var(--color-surface);
-}
-
-.lightbox-close {
-  top: 20px;
-  right: 20px;
-}
-
-.lightbox-prev {
-  top: 50%;
-  left: 20px;
-  transform: translateY(-50%);
-}
-
-.lightbox-next {
-  top: 50%;
-  right: 20px;
-  transform: translateY(-50%);
-}
-
-.lightbox-caption {
-  position: absolute;
-  z-index: 2;
-  bottom: 20px;
-  left: 50%;
-  display: flex;
-  gap: 14px;
-  align-items: baseline;
-  padding: 10px 20px;
-  border: 1px solid var(--color-divider-strong);
-  background: var(--color-map);
-  font-size: 14px;
-  transform: translateX(-50%);
-  white-space: nowrap;
-}
-
-.lightbox-counter {
-  color: var(--color-muted);
-  font-size: 12px;
 }
 
 /* History page */
@@ -1578,10 +1425,6 @@
     text-align: center;
   }
 
-  .cards-3 {
-    grid-template-columns: repeat(2, minmax(0, 1fr));
-  }
-
   .stats-inner,
   .schedule-grid {
     grid-template-columns: repeat(2, minmax(0, 1fr));
@@ -1725,34 +1568,6 @@
 
   .stat-label-short {
     display: inline;
-  }
-
-  .cards-3 {
-    grid-template-columns: 1fr;
-    gap: 20px;
-  }
-
-  .plan-media {
-    min-height: 200px;
-  }
-
-  .plan-media .img-contain {
-    padding: 20px;
-  }
-
-  .plan-card-body {
-    gap: 8px;
-    padding: 20px;
-  }
-
-  .plan-card h3 {
-    font-size: 26px;
-  }
-
-  .plan-card p {
-    margin-bottom: 6px;
-    font-size: 13px;
-    line-height: 1.5;
   }
 
   .finishes-inner,
@@ -2079,18 +1894,6 @@
   .post-end .btn {
     width: 100%;
   }
-
-  .lightbox-slide img {
-    max-width: 96vw;
-    max-height: 80vh;
-    padding: 10px;
-  }
-
-  .lightbox-prev,
-  .lightbox-next {
-    display: none;
-  }
-
 }
 
 @media (max-width: 640px) {
@@ -2535,5 +2338,46 @@ progress-feed {
   progress-feed {
     --pf-gap: 6px;
     --pf-columns-min: 100%;
+  }
+}
+
+/* ── Floor Plans Explorer (sitemap.pub) ────────────────────────────
+   <property-floor-plans> renders in Shadow DOM and manages its own height
+   and responsive container layout. Keep ancestors free of overflow:hidden
+   so the sticky floor map tracks scroll below the sticky site header. */
+.plans-section {
+  padding-bottom: 0;
+}
+
+.plans-explorer {
+  display: block;
+  width: 100%;
+  min-height: 680px;
+  --plans-offset: 88px;
+}
+
+.plans-explorer[data-ready="true"],
+.plans-explorer[data-failed="true"] {
+  min-height: 0;
+}
+
+.plans-fallback {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 16px;
+  padding-block: 40px 72px;
+  color: var(--color-muted);
+  font-size: 15px;
+}
+
+@media (max-width: 768px) {
+  .plans-explorer {
+    min-height: 480px;
+    --plans-offset: 72px;
+  }
+
+  .plans-fallback {
+    padding-block: 28px 56px;
   }
 }
