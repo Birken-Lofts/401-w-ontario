@@ -1,5 +1,6 @@
 import Link from 'next/link';
 import ImageSlot from '@/components/ImageSlot';
+import UnitRenderings from './UnitRenderings';
 
 const teaserPlans = [
   {
@@ -58,6 +59,7 @@ export default function FloorPlans() {
           Explore all floor plans
         </Link>
       </div>
+      <UnitRenderings />
     </section>
   );
 }
