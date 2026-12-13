@@ -26,6 +26,7 @@ export default function FloorPlanExplorer() {
     }
 
     const onClick = (event: MouseEvent) => {
+      if (event.defaultPrevented || event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return;
       const link = event
         .composedPath()
         .find((node): node is HTMLAnchorElement => node instanceof HTMLAnchorElement);
@@ -34,14 +35,15 @@ export default function FloorPlanExplorer() {
       // Intercept Contact Us links inside the explorer's open shadow root so we
       // close any open <dialog> first and navigate back to /#contact across
       // production, preview URLs, and localhost alike.
-      let isContactLink = false;
-      try {
-        const url = new URL(link.href, window.location.href);
-        isContactLink = url.hash === '#contact';
-      } catch {
-        isContactLink = link.getAttribute('href')?.includes('#contact') ?? false;
-      }
-      if (!isContactLink) return;
+      if (link.hash !== '#contact') return;
+      const rawUnits = new URLSearchParams(link.search).get('units');
+      const cleanUnits = rawUnits
+        ? rawUnits
+            .split(',')
+            .map((u) => encodeURIComponent(u.trim()))
+            .filter(Boolean)
+            .join(',')
+        : '';
 
       event.preventDefault();
 
@@ -49,19 +51,9 @@ export default function FloorPlanExplorer() {
         dialog.close();
       });
 
-      const localTarget = document.getElementById('contact');
-      if (localTarget) {
-        if (window.location.hash !== '#contact') {
-          window.history.pushState(null, '', '#contact');
-        }
-        window.requestAnimationFrame(() => {
-          localTarget.scrollIntoView({ behavior: 'smooth', block: 'start' });
-        });
-      } else {
-        window.requestAnimationFrame(() => {
-          router.push('/#contact');
-        });
-      }
+      window.requestAnimationFrame(() => {
+        router.push(cleanUnits ? `/?units=${cleanUnits}#contact` : '/#contact');
+      });
     };
 
     el.addEventListener('plans-ready', onReady);
